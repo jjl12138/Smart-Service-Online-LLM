@@ -1,0 +1,22 @@
+conversations:
+- original_test_case: e2e_tests/e2e_test.yml::nhdQCTH0pMYS8aFDAAAF
+  steps:
+  - user: /session_start
+  - user: 取消订单
+    llm_commands:
+    - start flow cancel_order
+    passing_rephrasings:
+    - 我想取消这个订单。
+    - 我要取消订的货。
+    - 请处理取消订单的请求。
+    - 请把订单取消掉。
+    - 我想终止这个订单。
+    - 我现在要取消这个订单。
+    failing_rephrasings:
+    - 请帮我取消这单。
+    - 订单需要取消。
+    - 这个订单我要取消掉。
+    - 能不能帮我取消这个订单？
+  - bot: "查找到一个订单\n[待发货]**订单ID**：ord53befe932cbf4218\n- 婴儿床 × 2"
+  - user: /SetSlots(order_id=false)
+  - utter: utter_ask_continue_conversation

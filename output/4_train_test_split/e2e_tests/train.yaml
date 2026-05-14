@@ -1,0 +1,12 @@
+fixtures: []
+metadata: []
+stub_custom_actions: {}
+test_cases:
+- test_case: nhdQCTH0pMYS8aFDAAAF
+  steps:
+  - user: "/session_start"
+  - user: "取消订单"
+  - bot: "查找到一个订单\n[待发货]**订单ID**：ord53befe932cbf4218\n- 婴儿床 × 2"
+  - user: "/SetSlots(order_id=false)"
+  - utter: utter_ask_continue_conversation
+

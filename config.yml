@@ -1,0 +1,11 @@
+recipe: default.v1
+assistant_id: dialogue_ecs
+language: zh
+pipeline:
+- name: CompactLLMCommandGenerator
+  llm:
+    model_group: qwen3_8b
+  flow_retrieval:
+    active: false
+policies:
+- name: FlowPolicy

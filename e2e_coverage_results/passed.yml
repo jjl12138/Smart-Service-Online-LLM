@@ -1,0 +1,21 @@
+fixtures: []
+metadata: []
+stub_custom_actions: {}
+test_cases:
+- test_case: nhdQCTH0pMYS8aFDAAAF
+  steps:
+  - user: "/session_start"
+  - user: "取消订单"
+  - bot: "查找到一个订单\n[待发货]**订单ID**：ord53befe932cbf4218\n- 婴儿床 × 2"
+  - user: "/SetSlots(order_id=false)"
+  - utter: utter_ask_continue_conversation
+
+- test_case: p01tZmxH5xHg-41kAAAJ
+  steps:
+  - user: "投诉物流"
+  - bot: "请选择订单"
+  - user: "/SetSlots(order_id=ord10d4a3df6373418b)"
+  - bot: "- **订单ID**：ord10d4a3df6373418b\n - 保湿面霜 × 1\n- **物流ID**：lgtc402352996284568\n- **物流信息：**\n - 2026-04-15 23:13:47 西藏自治区山南地区曲松县 已揽收\n - 2026-04-16 00:11:08 离开 西藏自治区山南地区曲松县，发往 湖南省株洲市\n - 2026-04-16 01:51:44 到达 湖南省株洲市\n - 2026-04-16 01:59:00 离开 湖南省株洲市，发往 云南省昭通市\n - 2026-04-16 07:12:19 到达 云南省昭通市彝良县\n - 2026-04-16 08:58:01 云南省昭通市彝良县阜新街J座 李俊15226187254 派送中\n - 2026-04-16 10:07:07 云南省昭通市彝良县阜新街J座 已签收"
+  - bot: "请选择要反馈的问题"
+  - user: "/SetSlots(logistics_complaint=快递员态度恶劣)"
+  - bot: "已收到您反馈的lgtc402352996284568的快递员态度恶劣问题，我们会尽快处理"

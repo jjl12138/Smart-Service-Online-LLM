@@ -1,0 +1,113 @@
+slots:
+  user_id:
+    type: text
+    initial_value: "1001"
+    mappings:
+      - type: from_llm
+  
+  goto:
+    type: text
+
+  order_id:
+    type: text
+    mappings:
+      - type: controlled
+
+  receive_id:
+    type: text
+    mappings:
+      - type: controlled
+
+  modify_content:
+    type: text
+
+  receiver_name:
+    type: text
+    mappings:
+      - type: from_llm
+
+  receiver_phone:
+    type: text
+    mappings:
+      - type: from_llm
+
+  receive_province:
+    type: text
+    mappings:
+      - type: controlled
+
+  receive_city:
+    type: text
+    mappings:
+      - type: controlled
+
+  receive_district:
+    type: text
+    mappings:
+      - type: controlled
+
+  receive_street_address:
+    type: text
+    mappings:
+      - type: from_llm
+  
+  if_modify_continue:
+    type: bool
+  
+  set_receive_info:
+    type: bool
+    mappings:
+      - type: controlled
+
+  if_cancel_order:
+    type: bool
+
+  
+responses:
+  utter_ask_modify_content:
+    - text: "请选择要修改的内容"
+      buttons:
+        - title: "收货人姓名"
+          payload: "/SetSlots(modify_content=收货人姓名)"
+        - title: "收货人电话"
+          payload: "/SetSlots(modify_content=收货人电话)"
+        - title: "收货地址"
+          payload: "/SetSlots(modify_content=收货地址)"
+        - title: "取消"
+          payload: "/SetSlots(modify_content=false)"
+  
+  utter_ask_receiver_name:
+    - text: "请输入收货人姓名"
+
+  utter_ask_receiver_phone:
+    - text: "请输入收货人电话"
+  
+  utter_ask_receive_street_address:
+    - text: "请输入收货街道地址"
+  
+  utter_ask_if_modify_continue:
+    - text: "是否继续修改其他信息？"
+      buttons:
+        - title: "是"
+          payload: "/SetSlots(if_modify_continue=true)"
+        - title: "否"
+          payload: "/SetSlots(if_modify_continue=false)"
+
+  utter_ask_if_cancel_order:
+    - text: "是否取消此订单？"
+      buttons:
+        - title: "是"
+          payload: "/SetSlots(if_cancel_order=true)"
+        - title: "否"
+          payload: "/SetSlots(if_cancel_order=false)"
+        
+
+actions:
+  - action_ask_order_id
+  - action_get_order_detail
+  - action_ask_receive_id
+  - action_ask_receive_province
+  - action_ask_receive_city
+  - action_ask_receive_district
+  - action_ask_set_receive_info
+  - action_cancel_order
